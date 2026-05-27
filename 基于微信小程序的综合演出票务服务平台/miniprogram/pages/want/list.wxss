@@ -1,0 +1,33 @@
+/* 我的想看列表样式 */
+.container {
+  min-height: 100vh;
+  background-color: #f5f6f8;
+}
+
+.list-content {
+  padding: 20rpx 24rpx;
+}
+
+.want-item {
+  position: relative;
+  margin-bottom: 20rpx;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  padding: 8rpx 20rpx;
+  font-size: 22rpx;
+  color: #e03c3c;
+  background-color: rgba(224, 60, 60, 0.06);
+  border-radius: 4rpx;
+  z-index: 1;
+}
+
+.load-more {
+  text-align: center;
+  padding: 30rpx 0;
+  color: #999;
+  font-size: 24rpx;
+}

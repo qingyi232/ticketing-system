@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ticket.mapper.ActivityMapper">
+
+    <!-- 通用结果映射（关联分类和场馆） -->
+    <resultMap id="BaseResultMap" type="Activity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="venue_id" property="venueId"/>
+        <result column="cover_image" property="coverImage"/>
+        <result column="images" property="images"/>
+        <result column="artist" property="artist"/>
+        <result column="city" property="city"/>
+        <result column="address" property="address"/>
+        <result column="description" property="description"/>
+        <result column="min_price" property="minPrice"/>
+        <result column="max_price" property="maxPrice"/>
+        <result column="has_seat" property="hasSeat"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="status" property="status"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="want_count" property="wantCount"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="category_name" property="categoryName"/>
+        <result column="venue_name" property="venueName"/>
+        <result column="venue_address" property="venueAddress"/>
+    </resultMap>
+
+    <!-- 分页查询活动列表（关联分类和场馆） -->
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT a.*, c.name AS category_name, v.name AS venue_name, v.address AS venue_address
+        FROM activity a
+        LEFT JOIN activity_category c ON a.category_id = c.id
+        LEFT JOIN venue v ON a.venue_id = v.id
+        <where>
+            <if test="name != null and name != ''">
+                AND a.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="categoryId != null">
+                AND a.category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                AND a.status = #{status}
+            </if>
+        </where>
+        ORDER BY a.id DESC
+    </select>
+
+    <!-- 根据ID查询活动详情 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT a.*, c.name AS category_name, v.name AS venue_name, v.address AS venue_address
+        FROM activity a
+        LEFT JOIN activity_category c ON a.category_id = c.id
+        LEFT JOIN venue v ON a.venue_id = v.id
+        WHERE a.id = #{id}
+    </select>
+
+    <!-- 新增活动 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO activity (name, category_id, venue_id, artist, city, address, cover_image, images, description,
+            min_price, max_price, has_seat, start_time, end_time, status, view_count, want_count, create_time, update_time)
+        VALUES (#{name}, #{categoryId}, #{venueId}, #{artist}, #{city}, #{address}, #{coverImage}, #{images}, #{description},
+            #{minPrice}, #{maxPrice}, #{hasSeat}, #{startTime}, #{endTime}, #{status}, 0, 0, NOW(), NOW())
+    </insert>
+
+    <!-- 更新活动 -->
+    <update id="updateById">
+        UPDATE activity
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="venueId != null">venue_id = #{venueId},</if>
+            <if test="artist != null">artist = #{artist},</if>
+            <if test="city != null">city = #{city},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="coverImage != null">cover_image = #{coverImage},</if>
+            <if test="images != null">images = #{images},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="minPrice != null">min_price = #{minPrice},</if>
+            <if test="maxPrice != null">max_price = #{maxPrice},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="hasSeat != null">has_seat = #{hasSeat},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW(),
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除活动 -->
+    <delete id="deleteById">
+        DELETE FROM activity WHERE id = #{id}
+    </delete>
+
+    <!-- 更新活动状态 -->
+    <update id="updateStatus">
+        UPDATE activity SET status = #{status}, update_time = NOW() WHERE id = #{id}
+    </update>
+
+    <!-- 增加浏览量 -->
+    <update id="incrementViewCount">
+        UPDATE activity SET view_count = view_count + 1 WHERE id = #{id}
+    </update>
+
+    <!-- 更新想看人数 -->
+    <update id="updateWantCount">
+        UPDATE activity SET want_count = want_count + #{count} WHERE id = #{id}
+    </update>
+
+    <!-- 查询活动总数 -->
+    <select id="selectCount" resultType="int">
+        SELECT COUNT(*) FROM activity
+    </select>
+
+    <!-- 按分类统计活动数量 -->
+    <select id="selectCountByCategory" resultType="java.util.Map">
+        SELECT c.name AS name, COUNT(a.id) AS value
+        FROM activity_category c
+        LEFT JOIN activity a ON c.id = a.category_id
+        GROUP BY c.id, c.name
+        ORDER BY value DESC
+    </select>
+
+    <!-- 查询票房排行榜（前10） -->
+    <select id="selectSalesRanking" resultType="java.util.Map">
+        SELECT a.name AS name, IFNULL(SUM(o.total_amount), 0) AS totalAmount,
+               IFNULL(SUM(o.quantity), 0) AS totalQuantity
+        FROM activity a
+        LEFT JOIN ticket_order o ON a.id = o.activity_id AND o.status IN (1, 2)
+        GROUP BY a.id, a.name
+        ORDER BY totalAmount DESC
+        LIMIT 10
+    </select>
+
+    <!-- 根据票档价格自动更新活动的最低/最高价格 -->
+    <update id="updatePriceRange">
+        UPDATE activity SET
+            min_price = (SELECT IFNULL(MIN(t.price), 0) FROM ticket_type t WHERE t.activity_id = #{id}),
+            max_price = (SELECT IFNULL(MAX(t.price), 0) FROM ticket_type t WHERE t.activity_id = #{id}),
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>

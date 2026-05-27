@@ -1,0 +1,41 @@
+<view class="page">
+  <scroll-view class="cat-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="tabs-wrap">
+      <view
+        class="tab {{currentCategory === item.id ? 'active' : ''}}"
+        wx:for="{{categoryList}}"
+        wx:key="id"
+        bindtap="switchCategory"
+        data-id="{{item.id}}"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <scroll-view
+    class="act-list"
+    scroll-y
+    bindscrolltolower="loadMore"
+    refresher-enabled
+    bindrefresherrefresh="onRefresh"
+    refresher-triggered="{{refreshing}}"
+  >
+    <view class="list-inner">
+      <activity-card
+        wx:for="{{activityList}}"
+        wx:key="id"
+        activity="{{item}}"
+      />
+    </view>
+
+    <loading visible="{{loading && activityList.length === 0}}" />
+    <empty wx:if="{{!loading && activityList.length === 0}}" text="该分类暂无活动" />
+    <view class="list-end" wx:if="{{activityList.length > 0 && !hasMore}}">
+      <view class="end-line"></view>
+      <text class="end-txt">没有更多了</text>
+      <view class="end-line"></view>
+    </view>
+    <view class="list-end" wx:if="{{loadingMore}}">
+      <text class="end-txt">加载中...</text>
+    </view>
+  </scroll-view>
+</view>

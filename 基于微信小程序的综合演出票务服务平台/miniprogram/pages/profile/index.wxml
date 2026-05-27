@@ -1,0 +1,41 @@
+<!--
+  个人信息页面
+  头像修改、昵称编辑、手机号显示
+-->
+<view class="container">
+  <view class="form-card">
+    <!-- 头像 -->
+    <view class="form-item avatar-item" bindtap="changeAvatar">
+      <text class="form-label">头像</text>
+      <view class="avatar-wrap">
+        <image class="avatar-image" src="{{avatar || '/assets/images/default-avatar.png'}}" mode="aspectFill" />
+        <text class="form-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 昵称 -->
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <input class="form-input" placeholder="请输入昵称" value="{{nickname}}" bindinput="onNicknameInput" />
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <text class="form-value">{{phone || '未绑定'}}</text>
+    </view>
+
+    <!-- 性别 -->
+    <view class="form-item">
+      <text class="form-label">性别</text>
+      <picker mode="selector" range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+        <text class="form-value picker-text">{{genderOptions[genderIndex] || '请选择'}}</text>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-section">
+    <button class="save-btn" bindtap="saveProfile">保存修改</button>
+  </view>
+</view>

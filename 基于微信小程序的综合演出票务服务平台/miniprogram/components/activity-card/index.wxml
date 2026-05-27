@@ -1,0 +1,20 @@
+<view class="ac-card" bindtap="onCardTap">
+  <image class="ac-cover" src="{{activity.coverImage || '/assets/images/default-poster.png'}}" mode="aspectFill" lazy-load />
+  <view class="ac-body">
+    <text class="ac-title">{{activity.name}}</text>
+    <view class="ac-meta">
+      <text class="ac-date">{{activity.showTime || activity.startTime || '时间待定'}}</text>
+      <text class="ac-venue">{{activity.venue || activity.address || '场馆待定'}}</text>
+      <text class="ac-city" wx:if="{{activity.city}}">{{activity.city}}</text>
+    </view>
+    <view class="ac-foot">
+      <view class="ac-price">
+        <text class="ap-sym">¥</text><text class="ap-val">{{activity.minPrice || activity.price || '0'}}</text><text class="ap-suf" wx:if="{{activity.maxPrice && activity.maxPrice != activity.minPrice}}"> - ¥{{activity.maxPrice}}</text><text class="ap-unit"> 起</text>
+      </view>
+      <text class="ac-tag" wx:if="{{activity.statusText}}">{{activity.statusText}}</text>
+      <text class="ac-tag" wx:elif="{{activity.status === 1}}">即将开售</text>
+      <text class="ac-tag on-sale" wx:elif="{{activity.status === 2}}">热销中</text>
+      <text class="ac-tag sold-out" wx:elif="{{activity.status === 3}}">已售罄</text>
+    </view>
+  </view>
+</view>

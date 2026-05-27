@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ticket.mapper.ActivitySessionMapper">
+
+    <!-- 通用结果映射 -->
+    <resultMap id="BaseResultMap" type="ActivitySession">
+        <id column="id" property="id"/>
+        <result column="activity_id" property="activityId"/>
+        <result column="name" property="name"/>
+        <result column="session_date" property="sessionDate"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="activity_name" property="activityName"/>
+    </resultMap>
+
+    <!-- 根据活动ID查询场次列表 -->
+    <select id="selectByActivityId" resultMap="BaseResultMap">
+        SELECT s.*, a.name AS activity_name
+        FROM activity_session s
+        LEFT JOIN activity a ON s.activity_id = a.id
+        WHERE s.activity_id = #{activityId}
+        ORDER BY s.session_date ASC, s.start_time ASC
+    </select>
+
+    <!-- 分页查询场次列表 -->
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT s.*, a.name AS activity_name
+        FROM activity_session s
+        LEFT JOIN activity a ON s.activity_id = a.id
+        <where>
+            <if test="activityId != null">
+                AND s.activity_id = #{activityId}
+            </if>
+        </where>
+        ORDER BY s.id DESC
+    </select>
+
+    <!-- 根据ID查询场次 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT s.*, a.name AS activity_name
+        FROM activity_session s
+        LEFT JOIN activity a ON s.activity_id = a.id
+        WHERE s.id = #{id}
+    </select>
+
+    <!-- 新增场次 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO activity_session (activity_id, name, session_date, start_time, end_time, status, create_time, update_time)
+        VALUES (#{activityId}, #{name}, #{sessionDate}, #{startTime}, #{endTime}, #{status}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新场次 -->
+    <update id="updateById">
+        UPDATE activity_session
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="sessionDate != null">session_date = #{sessionDate},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW(),
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除场次 -->
+    <delete id="deleteById">
+        DELETE FROM activity_session WHERE id = #{id}
+    </delete>
+
+    <!-- 根据活动ID删除所有场次 -->
+    <delete id="deleteByActivityId">
+        DELETE FROM activity_session WHERE activity_id = #{activityId}
+    </delete>
+
+</mapper>

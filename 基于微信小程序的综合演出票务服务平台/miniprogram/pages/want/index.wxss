@@ -1,0 +1,185 @@
+/* 想看页面样式 - 仿大麦想看 */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f6f8;
+}
+
+/* 顶部Tab */
+.top-tabs {
+  display: flex;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx 0 20rpx;
+  font-size: 30rpx;
+  color: #999;
+  position: relative;
+}
+
+.tab-item.active {
+  color: #222;
+  font-weight: bold;
+}
+
+.tab-underline {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 6rpx;
+  background-color: #ff6b35;
+  border-radius: 3rpx;
+}
+
+/* 列表滚动区 */
+.want-scroll {
+  flex: 1;
+  overflow: hidden;
+}
+
+.want-list {
+  padding: 20rpx 24rpx;
+}
+
+/* 想看卡片 */
+.want-card {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  position: relative;
+}
+
+.want-cover {
+  width: 160rpx;
+  height: 210rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+  background-color: #f0f0f0;
+}
+
+.want-info {
+  flex: 1;
+  margin-left: 24rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 60rpx;
+}
+
+.want-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+  line-height: 1.4;
+}
+
+.want-time {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 12rpx;
+}
+
+.want-venue {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.want-bottom {
+  margin-top: 16rpx;
+}
+
+.want-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+  color: #ff6b35;
+  font-weight: bold;
+}
+
+.price-num {
+  font-size: 34rpx;
+  color: #ff6b35;
+  font-weight: bold;
+}
+
+.price-unit {
+  font-size: 22rpx;
+  color: #ff6b35;
+}
+
+.price-free {
+  font-size: 26rpx;
+  color: #52c41a;
+  font-weight: 500;
+}
+
+/* 右侧爱心按钮 */
+.want-heart {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 文字截断 */
+.ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+}
+
+.empty-img {
+  width: 300rpx;
+  height: 300rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #999;
+}

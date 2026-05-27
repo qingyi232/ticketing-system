@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ticket.mapper.SysUserMapper">
+
+    <!-- 通用结果映射（关联角色名称） -->
+    <resultMap id="BaseResultMap" type="SysUser">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="real_name" property="realName"/>
+        <result column="avatar" property="avatar"/>
+        <result column="phone" property="phone"/>
+        <result column="email" property="email"/>
+        <result column="role_id" property="roleId"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="role_name" property="roleName"/>
+    </resultMap>
+
+    <!-- 分页查询用户列表（带角色名称） -->
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT u.*, r.name AS role_name
+        FROM sys_user u
+        LEFT JOIN sys_role r ON u.role_id = r.id
+        <where>
+            <if test="username != null and username != ''">
+                AND u.username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="realName != null and realName != ''">
+                AND u.real_name LIKE CONCAT('%', #{realName}, '%')
+            </if>
+        </where>
+        ORDER BY u.id ASC
+    </select>
+
+    <!-- 根据ID查询用户（带角色名称） -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT u.*, r.name AS role_name
+        FROM sys_user u
+        LEFT JOIN sys_role r ON u.role_id = r.id
+        WHERE u.id = #{id}
+    </select>
+
+    <!-- 根据用户名查询用户 -->
+    <select id="selectByUsername" resultMap="BaseResultMap">
+        SELECT u.*, r.name AS role_name
+        FROM sys_user u
+        LEFT JOIN sys_role r ON u.role_id = r.id
+        WHERE u.username = #{username}
+    </select>
+
+    <!-- 新增用户 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_user (username, password, real_name, avatar, phone, email, role_id, status, create_time, update_time)
+        VALUES (#{username}, #{password}, #{realName}, #{avatar}, #{phone}, #{email}, #{roleId}, #{status}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新用户 -->
+    <update id="updateById">
+        UPDATE sys_user
+        <set>
+            <if test="username != null">username = #{username},</if>
+            <if test="realName != null">real_name = #{realName},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="roleId != null">role_id = #{roleId},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW(),
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除用户 -->
+    <delete id="deleteById">
+        DELETE FROM sys_user WHERE id = #{id}
+    </delete>
+
+    <!-- 更新密码 -->
+    <update id="updatePassword">
+        UPDATE sys_user SET password = #{password}, update_time = NOW() WHERE id = #{id}
+    </update>
+
+    <!-- 更新头像 -->
+    <update id="updateAvatar">
+        UPDATE sys_user SET avatar = #{avatar}, update_time = NOW() WHERE id = #{id}
+    </update>
+
+    <!-- 查询用户总数 -->
+    <select id="selectCount" resultType="int">
+        SELECT COUNT(*) FROM sys_user
+    </select>
+
+</mapper>

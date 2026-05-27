@@ -1,0 +1,255 @@
+/* 票夹页面样式 - 仿大麦票夹 */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f6f8;
+}
+
+/* 顶部Tab */
+.top-tabs {
+  display: flex;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx 0 20rpx;
+  font-size: 30rpx;
+  color: #999;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.tab-item.active {
+  color: #222;
+  font-weight: bold;
+}
+
+.tab-count {
+  font-size: 22rpx;
+  color: #fff;
+  background-color: #ff4d4f;
+  border-radius: 16rpx;
+  padding: 0 10rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+.tab-underline {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 6rpx;
+  background-color: #1677ff;
+  border-radius: 3rpx;
+}
+
+/* 列表滚动区 */
+.ticket-scroll {
+  flex: 1;
+  overflow: hidden;
+}
+
+.ticket-list {
+  padding: 24rpx;
+}
+
+/* 票券卡片 - 仿真实票券 */
+.ticket-card {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.ticket-card.expired {
+  opacity: 0.6;
+}
+
+.ticket-body {
+  display: flex;
+  padding: 24rpx;
+}
+
+.ticket-cover {
+  width: 140rpx;
+  height: 180rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+  background-color: #f0f0f0;
+}
+
+.ticket-info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ticket-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+  line-height: 1.4;
+}
+
+.ticket-session {
+  font-size: 24rpx;
+  color: #1677ff;
+  margin-top: 8rpx;
+}
+
+.ticket-type {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 4rpx;
+}
+
+.ticket-seat {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+/* 撕裂线效果 */
+.ticket-tear {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 32rpx;
+  margin: 0 -2rpx;
+}
+
+.tear-circle {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background-color: #f5f6f8;
+  flex-shrink: 0;
+}
+
+.tear-circle.left {
+  margin-left: -16rpx;
+}
+
+.tear-circle.right {
+  margin-right: -16rpx;
+}
+
+.tear-line {
+  flex: 1;
+  height: 0;
+  border-top: 2rpx dashed #e8e8e8;
+}
+
+/* 票券底部 */
+.ticket-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 24rpx 20rpx;
+}
+
+.ticket-code {
+  display: flex;
+  flex-direction: column;
+}
+
+.code-label {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.code-value {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 4rpx;
+}
+
+.ticket-status {
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 8rpx 20rpx;
+  border-radius: 6rpx;
+}
+
+.ticket-status.status-1 {
+  color: #1677ff;
+  background-color: rgba(22, 119, 255, 0.08);
+}
+
+.ticket-status.status-2 {
+  color: #52c41a;
+  background-color: rgba(82, 196, 26, 0.08);
+}
+
+.ticket-status.status-3 {
+  color: #999;
+  background-color: #f5f5f5;
+}
+
+.ticket-status.status-4 {
+  color: #999;
+  background-color: #f5f5f5;
+}
+
+.ticket-status.status-5 {
+  color: #d46b08;
+  background-color: #fff7e6;
+}
+
+/* 文字截断 */
+.ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+}
+
+.empty-img {
+  width: 300rpx;
+  height: 300rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.empty-btn {
+  padding: 16rpx 60rpx;
+  font-size: 28rpx;
+  color: #1677ff;
+  border: 2rpx solid #1677ff;
+  border-radius: 40rpx;
+}

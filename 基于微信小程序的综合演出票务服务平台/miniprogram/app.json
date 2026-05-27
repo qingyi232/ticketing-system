@@ -1,0 +1,69 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/register/index",
+    "pages/index/index",
+    "pages/want/index",
+    "pages/wallet/index",
+    "pages/mine/index",
+    "pages/category/index",
+    "pages/search/index",
+    "pages/activity/detail",
+    "pages/activity/list",
+    "pages/seat/index",
+    "pages/order/confirm",
+    "pages/order/pay",
+    "pages/order/list",
+    "pages/order/detail",
+    "pages/want/list",
+    "pages/review/add",
+    "pages/review/list",
+    "pages/address/list",
+    "pages/address/edit",
+    "pages/feedback/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "演出票务平台",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f8",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#222222",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/want/index",
+        "text": "想看",
+        "iconPath": "assets/icons/want.png",
+        "selectedIconPath": "assets/icons/want-active.png"
+      },
+      {
+        "pagePath": "pages/wallet/index",
+        "text": "票夹",
+        "iconPath": "assets/icons/wallet.png",
+        "selectedIconPath": "assets/icons/wallet-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/icons/mine.png",
+        "selectedIconPath": "assets/icons/mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

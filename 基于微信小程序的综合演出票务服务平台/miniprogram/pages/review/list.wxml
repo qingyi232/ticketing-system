@@ -1,0 +1,47 @@
+<!--
+  我的评价列表页面
+  展示用户发表的所有评价
+-->
+<view class="container">
+  <view class="review-list">
+    <view class="review-card" wx:for="{{reviewList}}" wx:key="id">
+      <!-- 活动信息 -->
+      <view class="review-activity" bindtap="goActivity" data-id="{{item.activityId}}">
+        <text class="activity-title ellipsis">{{item.activityName}}</text>
+        <text class="activity-arrow">›</text>
+      </view>
+
+      <!-- 评分 -->
+      <view class="review-rating">
+        <text class="star active" wx:for="{{item.rating}}" wx:for-index="idx" wx:key="idx">★</text>
+        <text class="star" wx:for="{{5 - item.rating}}" wx:for-index="idx" wx:key="idx">★</text>
+        <text class="review-time">{{item.createTimeText}}</text>
+      </view>
+
+      <!-- 评价内容 -->
+      <text class="review-content">{{item.content}}</text>
+
+      <!-- 评价图片 -->
+      <view class="review-images" wx:if="{{item.imageList && item.imageList.length > 0}}">
+        <image
+          class="review-img"
+          wx:for="{{item.imageList}}"
+          wx:for-item="img"
+          wx:for-index="imgIdx"
+          wx:key="imgIdx"
+          src="{{img}}"
+          mode="aspectFill"
+          bindtap="previewImage"
+          data-urls="{{item.imageList}}"
+          data-current="{{img}}"
+        />
+      </view>
+    </view>
+  </view>
+
+  <loading visible="{{loading && reviewList.length === 0}}" />
+  <empty wx:if="{{!loading && reviewList.length === 0}}" text="暂无评价" />
+  <view class="load-more" wx:if="{{reviewList.length > 0 && !hasMore}}">
+    <text>— 已经到底了 —</text>
+  </view>
+</view>

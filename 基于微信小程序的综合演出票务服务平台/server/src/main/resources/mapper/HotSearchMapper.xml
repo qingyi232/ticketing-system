@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ticket.mapper.HotSearchMapper">
+
+    <!-- 通用结果映射 -->
+    <resultMap id="BaseResultMap" type="HotSearch">
+        <id column="id" property="id"/>
+        <result column="keyword" property="keyword"/>
+        <result column="search_count" property="searchCount"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 分页查询热搜列表 -->
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT * FROM hot_search ORDER BY sort_order ASC
+    </select>
+
+    <!-- 查询所有启用的热搜 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM hot_search WHERE status = 1 ORDER BY sort_order ASC
+    </select>
+
+    <!-- 根据ID查询热搜 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM hot_search WHERE id = #{id}
+    </select>
+
+    <!-- 新增热搜 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO hot_search (keyword, search_count, sort_order, status, create_time, update_time)
+        VALUES (#{keyword}, #{searchCount}, #{sortOrder}, #{status}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新热搜 -->
+    <update id="updateById">
+        UPDATE hot_search
+        <set>
+            <if test="keyword != null">keyword = #{keyword},</if>
+            <if test="searchCount != null">search_count = #{searchCount},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW(),
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除热搜 -->
+    <delete id="deleteById">
+        DELETE FROM hot_search WHERE id = #{id}
+    </delete>
+
+</mapper>

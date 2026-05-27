@@ -1,0 +1,46 @@
+<!--
+  编辑地址页面
+  表单：联系人、手机号、地区选择、详细地址、默认地址开关
+-->
+<view class="container">
+  <view class="form-card">
+    <!-- 联系人 -->
+    <view class="form-item">
+      <text class="form-label">联系人</text>
+      <input class="form-input" placeholder="请输入联系人姓名" value="{{contactName}}" bindinput="onNameInput" />
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input class="form-input" type="number" maxlength="11" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" />
+    </view>
+
+    <!-- 地区选择 -->
+    <view class="form-item">
+      <text class="form-label">所在地区</text>
+      <picker mode="region" value="{{region}}" bindchange="onRegionChange">
+        <view class="form-input picker-value {{region.length > 0 ? '' : 'placeholder'}}">
+          {{region.length > 0 ? region[0] + ' ' + region[1] + ' ' + region[2] : '请选择省/市/区'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 详细地址 -->
+    <view class="form-item">
+      <text class="form-label">详细地址</text>
+      <input class="form-input" placeholder="请输入详细地址" value="{{detail}}" bindinput="onDetailInput" />
+    </view>
+
+    <!-- 默认地址 -->
+    <view class="form-item">
+      <text class="form-label">设为默认</text>
+      <switch class="form-switch" checked="{{isDefault}}" bindchange="onDefaultChange" color="#1677ff" />
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-section">
+    <button class="save-btn" bindtap="saveAddress">保存地址</button>
+  </view>
+</view>

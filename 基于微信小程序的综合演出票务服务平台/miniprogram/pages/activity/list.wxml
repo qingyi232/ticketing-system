@@ -1,0 +1,22 @@
+<!--
+  活动列表页面
+  按分类或类型展示活动列表，支持分页
+-->
+<view class="container">
+  <view class="list-content">
+    <activity-card
+      wx:for="{{activityList}}"
+      wx:key="id"
+      activity="{{item}}"
+    />
+  </view>
+
+  <loading visible="{{loading && activityList.length === 0}}" />
+  <empty wx:if="{{!loading && activityList.length === 0}}" text="暂无相关活动" />
+  <view class="load-more" wx:if="{{activityList.length > 0 && !hasMore}}">
+    <text>— 已经到底了 —</text>
+  </view>
+  <view class="load-more" wx:if="{{loadingMore}}">
+    <text>加载更多...</text>
+  </view>
+</view>

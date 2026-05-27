@@ -1,0 +1,86 @@
+<view class="page">
+  <view class="page-bg-top"></view>
+  
+  <!-- 搜索栏 -->
+  <view class="header">
+    <view class="search-bar" bindtap="goSearch">
+      <image class="search-ico" src="/assets/icons/search.png" mode="aspectFit" />
+      <text class="search-ph">搜索你想看的演出</text>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-wrap">
+    <swiper class="banner" indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff" autoplay circular interval="4000" duration="500">
+      <swiper-item wx:for="{{bannerList}}" wx:key="id" bindtap="onBannerTap" data-item="{{item}}">
+        <image class="banner-img" src="{{item.image || item.imageUrl}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="cat-box">
+    <view class="cat-item" wx:for="{{categoryList}}" wx:key="id" bindtap="goCategory" data-item="{{item}}">
+      <view class="cat-dot" style="background:{{item.bgColor}}">
+        <image class="cat-icon" src="{{item.icon}}" mode="aspectFit" />
+      </view>
+      <text class="cat-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 近期热门 -->
+  <view class="section mt-30">
+    <view class="sec-header">
+      <text class="sec-title">近期热门</text>
+      <view class="sec-more-box" bindtap="goHotList">
+        <text class="sec-more">全部</text>
+        <text class="sec-arrow">></text>
+      </view>
+    </view>
+    <view class="hot-row">
+      <view class="hot-item" wx:for="{{hotList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <image class="hot-img" src="{{item.coverImage || '/assets/images/default-poster.png'}}" mode="aspectFill" lazy-load />
+        <text class="hot-title">{{item.name}}</text>
+        <text class="hot-date">{{item.showTime}}</text>
+        <view class="hot-price">
+          <text class="rmb">¥</text>
+          <text class="num">{{item.minPrice || '0'}}</text>
+          <text class="qi" wx:if="{{item.minPrice}}">起</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 为你推荐 -->
+  <view class="section">
+    <view class="sec-header">
+      <text class="sec-title">为你推荐</text>
+    </view>
+    <view class="rec-grid">
+      <view class="rec-card" wx:for="{{recommendList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="rec-img-box">
+          <image class="rec-img" src="{{item.coverImage || '/assets/images/default-poster.png'}}" mode="aspectFill" lazy-load />
+          <view class="rec-city-tag" wx:if="{{item.city || item.cityName}}">{{item.city || item.cityName}}</view>
+        </view>
+        <view class="rec-info">
+          <text class="rec-title">{{item.name}}</text>
+          <text class="rec-time">{{item.showTime || '时间待定'}}</text>
+          <view class="rec-price-row">
+            <text class="rec-rmb">¥</text>
+            <text class="rec-num">{{item.minPrice || '0'}}</text>
+            <text class="rec-qi" wx:if="{{item.minPrice}}">起</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <loading visible="{{loading}}" />
+    <empty wx:if="{{!loading && recommendList.length === 0}}" text="暂无推荐活动" />
+    <view class="more-btn-wrap" wx:if="{{recommendList.length > 0}}">
+      <view class="more-btn" bindtap="goRecommendList">
+        <text>点击查看更多</text>
+        <text class="more-arrow">></text>
+      </view>
+    </view>
+  </view>
+</view>

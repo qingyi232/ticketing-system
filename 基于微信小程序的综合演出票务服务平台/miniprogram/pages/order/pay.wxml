@@ -1,0 +1,174 @@
+<!--
+  支付页面 - 仿微信支付流程
+  包含：订单摘要、支付方式、密码输入弹窗、支付中动画、支付结果
+-->
+<view class="container">
+
+  <!-- ====== 阶段1：支付确认 ====== -->
+  <view wx:if="{{step === 'confirm'}}">
+    <!-- 商户信息 -->
+    <view class="merchant-bar">
+      <view class="merchant-logo">票</view>
+      <view class="merchant-info">
+        <text class="merchant-name">演出票务平台</text>
+        <text class="merchant-desc">订单号：{{orderNo}}</text>
+      </view>
+    </view>
+
+    <!-- 支付金额 -->
+    <view class="amount-section">
+      <text class="amount-label">支付金额（元）</text>
+      <view class="amount-row">
+        <text class="amount-symbol">¥</text>
+        <text class="amount-num">{{totalPrice}}</text>
+      </view>
+    </view>
+
+    <!-- 订单信息 -->
+    <view class="order-card">
+      <view class="order-row">
+        <text class="order-label">商品</text>
+        <text class="order-value">演出门票</text>
+      </view>
+      <view class="order-row">
+        <text class="order-label">数量</text>
+        <text class="order-value">{{quantity}}张</text>
+      </view>
+      <view class="order-row">
+        <text class="order-label">创建时间</text>
+        <text class="order-value">{{createTime}}</text>
+      </view>
+    </view>
+
+    <!-- 支付方式 -->
+    <view class="method-card">
+      <view class="method-title">支付方式</view>
+      <view class="method-item" bindtap="selectMethod" data-method="wechat">
+        <view class="method-left">
+          <view class="method-icon wechat-icon">
+            <text class="method-icon-text">微</text>
+          </view>
+          <view class="method-texts">
+            <text class="method-name">微信支付</text>
+            <text class="method-sub">推荐使用</text>
+          </view>
+        </view>
+        <view class="method-radio {{payMethod === 'wechat' ? 'checked' : ''}}">
+          <view class="radio-dot" wx:if="{{payMethod === 'wechat'}}"></view>
+        </view>
+      </view>
+      <view class="method-item" bindtap="selectMethod" data-method="alipay">
+        <view class="method-left">
+          <view class="method-icon alipay-icon">
+            <text class="method-icon-text">支</text>
+          </view>
+          <view class="method-texts">
+            <text class="method-name">支付宝</text>
+            <text class="method-sub">支付宝快捷支付</text>
+          </view>
+        </view>
+        <view class="method-radio {{payMethod === 'alipay' ? 'checked' : ''}}">
+          <view class="radio-dot" wx:if="{{payMethod === 'alipay'}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 倒计时提示 -->
+    <view class="countdown-tip">
+      <text>请在 {{countdown}} 内完成支付，超时订单将自动取消</text>
+    </view>
+
+    <!-- 支付按钮 -->
+    <view class="pay-action">
+      <button class="pay-btn" bindtap="showPasswordDialog">立即支付 ¥{{totalPrice}}</button>
+    </view>
+  </view>
+
+  <!-- ====== 密码输入弹窗 ====== -->
+  <view class="mask" wx:if="{{showPwd}}" bindtap="hidePasswordDialog"></view>
+  <view class="pwd-dialog {{showPwd ? 'show' : ''}}">
+    <view class="pwd-header">
+      <text class="pwd-close" bindtap="hidePasswordDialog">×</text>
+      <text class="pwd-title">请输入支付密码</text>
+      <text class="pwd-placeholder"></text>
+    </view>
+    <view class="pwd-amount">
+      <text class="pwd-symbol">¥</text>
+      <text class="pwd-num">{{totalPrice}}</text>
+    </view>
+    <view class="pwd-merchant">付款给 演出票务平台</view>
+    <!-- 密码圆点 -->
+    <view class="pwd-dots">
+      <view class="pwd-dot {{pwdLength >= 1 ? 'filled' : ''}}"></view>
+      <view class="pwd-dot {{pwdLength >= 2 ? 'filled' : ''}}"></view>
+      <view class="pwd-dot {{pwdLength >= 3 ? 'filled' : ''}}"></view>
+      <view class="pwd-dot {{pwdLength >= 4 ? 'filled' : ''}}"></view>
+      <view class="pwd-dot {{pwdLength >= 5 ? 'filled' : ''}}"></view>
+      <view class="pwd-dot {{pwdLength >= 6 ? 'filled' : ''}}"></view>
+    </view>
+    <!-- 数字键盘 -->
+    <view class="keyboard">
+      <view class="kb-row">
+        <view class="kb-key" bindtap="onKeyTap" data-key="1">1</view>
+        <view class="kb-key" bindtap="onKeyTap" data-key="2">2</view>
+        <view class="kb-key" bindtap="onKeyTap" data-key="3">3</view>
+      </view>
+      <view class="kb-row">
+        <view class="kb-key" bindtap="onKeyTap" data-key="4">4</view>
+        <view class="kb-key" bindtap="onKeyTap" data-key="5">5</view>
+        <view class="kb-key" bindtap="onKeyTap" data-key="6">6</view>
+      </view>
+      <view class="kb-row">
+        <view class="kb-key" bindtap="onKeyTap" data-key="7">7</view>
+        <view class="kb-key" bindtap="onKeyTap" data-key="8">8</view>
+        <view class="kb-key" bindtap="onKeyTap" data-key="9">9</view>
+      </view>
+      <view class="kb-row">
+        <view class="kb-key kb-empty"></view>
+        <view class="kb-key" bindtap="onKeyTap" data-key="0">0</view>
+        <view class="kb-key kb-del" bindtap="onKeyDelete">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== 阶段2：支付处理中 ====== -->
+  <view class="processing" wx:if="{{step === 'processing'}}">
+    <view class="spinner"></view>
+    <text class="processing-text">支付处理中...</text>
+    <text class="processing-sub">请勿关闭页面</text>
+  </view>
+
+  <!-- ====== 阶段3：支付结果 ====== -->
+  <view class="result" wx:if="{{step === 'result'}}">
+    <view class="result-icon-wrap">
+      <view class="result-circle {{paySuccess ? 'success' : 'fail'}}">
+        <text class="result-check" wx:if="{{paySuccess}}">✓</text>
+        <text class="result-check" wx:else>✕</text>
+      </view>
+    </view>
+    <text class="result-title">{{paySuccess ? '支付成功' : '支付失败'}}</text>
+    <text class="result-amount" wx:if="{{paySuccess}}">¥{{totalPrice}}</text>
+    <text class="result-desc" wx:if="{{paySuccess}}">您已成功购票，可在"我的订单"中查看电子票</text>
+    <text class="result-desc" wx:else>支付遇到问题，请稍后重试</text>
+
+    <view class="result-detail" wx:if="{{paySuccess}}">
+      <view class="rd-row">
+        <text class="rd-label">支付方式</text>
+        <text class="rd-value">{{payMethod === 'wechat' ? '微信支付' : '支付宝'}}</text>
+      </view>
+      <view class="rd-row">
+        <text class="rd-label">交易单号</text>
+        <text class="rd-value">{{tradeNo}}</text>
+      </view>
+      <view class="rd-row">
+        <text class="rd-label">支付时间</text>
+        <text class="rd-value">{{payTime}}</text>
+      </view>
+    </view>
+
+    <view class="result-actions">
+      <button class="btn-primary-action" bindtap="viewOrder">查看订单</button>
+      <button class="btn-secondary-action" bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+</view>

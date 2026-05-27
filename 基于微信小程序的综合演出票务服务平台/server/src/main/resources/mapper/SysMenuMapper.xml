@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ticket.mapper.SysMenuMapper">
+
+    <!-- 通用结果映射 -->
+    <resultMap id="BaseResultMap" type="SysMenu">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="path" property="path"/>
+        <result column="icon" property="icon"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="sort_num" property="sortNum"/>
+        <result column="type" property="type"/>
+        <result column="permission" property="permission"/>
+        <result column="component" property="component"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 查询所有菜单 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM sys_menu ORDER BY sort_num ASC
+    </select>
+
+    <!-- 根据ID查询菜单 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM sys_menu WHERE id = #{id}
+    </select>
+
+    <!-- 根据角色ID查询菜单列表 -->
+    <select id="selectByRoleId" resultMap="BaseResultMap">
+        SELECT m.* FROM sys_menu m
+        INNER JOIN sys_role_menu rm ON m.id = rm.menu_id
+        WHERE rm.role_id = #{roleId}
+        ORDER BY m.sort_num ASC
+    </select>
+
+    <!-- 查询顶级菜单 -->
+    <select id="selectTopMenus" resultMap="BaseResultMap">
+        SELECT * FROM sys_menu WHERE parent_id = 0 ORDER BY sort_num ASC
+    </select>
+
+    <!-- 根据父ID查询子菜单 -->
+    <select id="selectByParentId" resultMap="BaseResultMap">
+        SELECT * FROM sys_menu WHERE parent_id = #{parentId} ORDER BY sort_num ASC
+    </select>
+
+    <!-- 新增菜单 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_menu (name, path, icon, parent_id, sort_num, type, permission, component, status, create_time, update_time)
+        VALUES (#{name}, #{path}, #{icon}, #{parentId}, #{sortNum}, #{type}, #{permission}, #{component}, #{status}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新菜单 -->
+    <update id="updateById">
+        UPDATE sys_menu
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="path != null">path = #{path},</if>
+            <if test="icon != null">icon = #{icon},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="sortNum != null">sort_num = #{sortNum},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="permission != null">permission = #{permission},</if>
+            <if test="component != null">component = #{component},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW(),
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除菜单 -->
+    <delete id="deleteById">
+        DELETE FROM sys_menu WHERE id = #{id}
+    </delete>
+
+    <!-- 根据父ID删除子菜单 -->
+    <delete id="deleteByParentId">
+        DELETE FROM sys_menu WHERE parent_id = #{parentId}
+    </delete>
+
+</mapper>

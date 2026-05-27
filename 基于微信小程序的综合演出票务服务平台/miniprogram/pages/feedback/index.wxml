@@ -1,0 +1,97 @@
+<!--
+  意见反馈页面
+  Tab切换：提交反馈 / 我的反馈
+-->
+<view class="container">
+  <!-- 顶部Tab -->
+  <view class="tabs">
+    <view class="tab {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">提交反馈</view>
+    <view class="tab {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">我的反馈</view>
+  </view>
+
+  <!-- ====== Tab1: 提交反馈 ====== -->
+  <view wx:if="{{currentTab === 0}}">
+    <view class="card">
+      <text class="card-title">反馈内容</text>
+      <textarea
+        class="feedback-textarea"
+        placeholder="请详细描述您遇到的问题或建议..."
+        maxlength="1000"
+        value="{{content}}"
+        bindinput="onContentInput"
+      />
+      <text class="word-count">{{content.length}}/1000</text>
+    </view>
+
+    <view class="card">
+      <text class="card-title">上传截图（选填）</text>
+      <view class="image-list">
+        <view class="image-item" wx:for="{{imageList}}" wx:key="index">
+          <image class="upload-image" src="{{item}}" mode="aspectFill" />
+          <view class="image-delete" catchtap="deleteImage" data-index="{{index}}">✕</view>
+        </view>
+        <view class="image-add" wx:if="{{imageList.length < 4}}" bindtap="chooseImage">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card-title">联系方式（选填）</text>
+      <input class="contact-input" placeholder="请留下您的手机号或邮箱" value="{{contact}}" bindinput="onContactInput" />
+    </view>
+
+    <view class="submit-section">
+      <button class="submit-btn" bindtap="submitFeedback" disabled="{{!canSubmit}}">提交反馈</button>
+    </view>
+  </view>
+
+  <!-- ====== Tab2: 我的反馈 ====== -->
+  <view wx:if="{{currentTab === 1}}">
+    <view class="fb-list" wx:if="{{myList.length > 0}}">
+      <view class="fb-card" wx:for="{{myList}}" wx:key="id">
+        <!-- 状态标签 + 时间 -->
+        <view class="fb-top">
+          <view class="fb-status {{item.status === 1 ? 'replied' : 'pending'}}">
+            {{item.status === 1 ? '已回复' : '待处理'}}
+          </view>
+          <text class="fb-time">{{item.createTime}}</text>
+        </view>
+
+        <!-- 反馈内容 -->
+        <text class="fb-content">{{item.content}}</text>
+
+        <!-- 反馈图片 -->
+        <view class="fb-images" wx:if="{{item.imageArr && item.imageArr.length > 0}}">
+          <image
+            class="fb-img"
+            wx:for="{{item.imageArr}}"
+            wx:for-item="img"
+            wx:key="img"
+            src="{{img}}"
+            mode="aspectFill"
+            bindtap="previewImage"
+            data-urls="{{item.imageArr}}"
+            data-current="{{img}}"
+          />
+        </view>
+
+        <!-- 回复区域 -->
+        <view class="fb-reply" wx:if="{{item.status === 1 && item.reply}}">
+          <view class="reply-header">
+            <text class="reply-label">平台回复</text>
+          </view>
+          <text class="reply-text">{{item.reply}}</text>
+        </view>
+
+        <!-- 处理中提示 -->
+        <view class="fb-pending" wx:if="{{item.status === 0}}">
+          <text class="pending-text">您的反馈已收到，工作人员将尽快处理</text>
+        </view>
+      </view>
+    </view>
+
+    <empty wx:if="{{!listLoading && myList.length === 0}}" text="暂无反馈记录" />
+  </view>
+</view>

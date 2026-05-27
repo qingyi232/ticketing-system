@@ -1,0 +1,159 @@
+<view class="page" wx:if="{{!pageLoading}}">
+  <!-- 顶部海报区 (大麦风格：海报+模糊背景渐变) -->
+  <view class="hero">
+    <image class="hero-bg" src="{{detail.coverImage || '/assets/images/default-poster.png'}}" mode="aspectFill" />
+    <view class="hero-mask"></view>
+    <view class="hero-content">
+      <image class="hero-poster" src="{{detail.coverImage || '/assets/images/default-poster.png'}}" mode="aspectFill" />
+      <view class="hero-info">
+        <text class="hero-title">{{detail.name}}</text>
+        <view class="hero-tags" wx:if="{{detail.tags && detail.tags.length > 0}}">
+          <text class="hero-tag" wx:for="{{detail.tags}}" wx:key="index">{{item}}</text>
+        </view>
+        <view class="hero-price">
+          <text class="hp-yen">¥</text>
+          <text class="hp-num">{{detail.minPrice || detail.price || '0'}}</text>
+          <text class="hp-range" wx:if="{{detail.maxPrice && detail.maxPrice != detail.minPrice}}"> - ¥{{detail.maxPrice}}</text>
+          <text class="hp-qi">起</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 基本信息卡片 -->
+  <view class="info-block">
+    <view class="info-row">
+      <text class="info-label">时间</text>
+      <text class="info-val">{{detail.showTime || detail.startTime || '时间待定'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">场馆</text>
+      <text class="info-val">{{detail.venue || detail.address || '场馆待定'}}</text>
+    </view>
+    <view class="info-row" wx:if="{{detail.cityName || detail.city}}">
+      <text class="info-label">城市</text>
+      <text class="info-val">{{detail.cityName || detail.city}}</text>
+    </view>
+    <view class="info-row notice-row">
+      <text class="info-label">须知</text>
+      <text class="info-val notice-val">实名制购票 / 每单限6张 / 不支持退换</text>
+    </view>
+  </view>
+
+  <!-- 场次选择 -->
+  <view class="pick-block" wx:if="{{sessionList.length > 0}}">
+    <text class="pick-title">选择场次</text>
+    <scroll-view class="pick-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="pick-row">
+        <view
+          class="pick-chip {{selectedSession === index ? 'on' : ''}} {{item.status === 0 ? 'off' : ''}}"
+          wx:for="{{sessionList}}"
+          wx:key="index"
+          bindtap="selectSession"
+          data-index="{{index}}"
+        >
+          <text class="chip-date">{{item.showDate || item.date}}</text>
+          <text class="chip-time">{{item.showTime || item.time}}</text>
+          <text class="chip-sold" wx:if="{{item.status === 0}}">售罄</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 票档选择（有座位的活动跳过，直接在选座页选） -->
+  <view class="pick-block" wx:if="{{ticketList.length > 0 && detail.hasSeat !== 1}}">
+    <text class="pick-title">选择票档</text>
+    <view class="ticket-rows">
+      <view
+        class="ticket-row {{selectedTicket === index ? 'on' : ''}} {{item.remainCount <= 0 ? 'off' : ''}}"
+        wx:for="{{ticketList}}"
+        wx:key="index"
+        bindtap="selectTicket"
+        data-index="{{index}}"
+      >
+        <view class="tr-left">
+          <text class="tr-name">{{item.name || item.typeName}}</text>
+          <text class="tr-desc" wx:if="{{item.description}}">{{item.description}}</text>
+        </view>
+        <view class="tr-right">
+          <view class="tr-price" wx:if="{{item.remainCount > 0}}">
+            <text class="trp-yen">¥</text><text class="trp-num">{{item.price}}</text>
+          </view>
+          <text class="tr-sold" wx:if="{{item.remainCount <= 0}}">已售罄</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动详情 -->
+  <view class="detail-block">
+    <text class="detail-title">演出详情</text>
+    <view class="detail-body">
+      <rich-text class="detail-rich" nodes="{{detail.content || detail.description || '暂无详情'}}"></rich-text>
+      <view class="detail-imgs" wx:if="{{detail.images && detail.images.length > 0}}">
+        <image
+          class="detail-img"
+          wx:for="{{detail.images}}"
+          wx:key="index"
+          src="{{item}}"
+          mode="widthFix"
+          lazy-load
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 购票须知 -->
+  <view class="detail-block">
+    <text class="detail-title">购票须知</text>
+    <view class="notice-list">
+      <view class="notice-card">
+        <text class="nc-title">购票说明</text>
+        <text class="nc-text">{{detail.purchaseNotice || '1. 每笔订单最多购买6张票\n2. 下单后请在30分钟内完成支付\n3. 演出开始前可申请退票'}}</text>
+      </view>
+      <view class="notice-card">
+        <text class="nc-title">入场须知</text>
+        <text class="nc-text">{{detail.entryNotice || '1. 请携带有效身份证件入场\n2. 每张票对应一个入场码\n3. 请提前30分钟到达场馆'}}</text>
+      </view>
+      <view class="notice-card">
+        <text class="nc-title">退票规则</text>
+        <text class="nc-text">{{detail.refundNotice || '1. 演出前48小时可全额退款\n2. 演出前24-48小时退款收取20%手续费\n3. 演出前24小时内不可退票'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 相关推荐 -->
+  <view class="detail-block" wx:if="{{recommendList.length > 0}}">
+    <text class="detail-title">你可能还喜欢</text>
+    <scroll-view class="rec-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="rec-row">
+        <view class="rec-card" wx:for="{{recommendList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+          <image class="rec-img" src="{{item.coverImage || '/assets/images/default-poster.png'}}" mode="aspectFill" lazy-load />
+          <text class="rec-name">{{item.name}}</text>
+          <text class="rec-price">¥{{item.minPrice || item.price || '0'}} 起</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view style="height:160rpx"></view>
+
+  <!-- 底部操作栏 (大麦风格) -->
+  <view class="bar">
+    <view class="bar-actions">
+      <view class="bar-act" bindtap="toggleWant">
+        <image class="bar-icon" src="{{isWant ? '/assets/icons/heart-filled.png' : '/assets/icons/heart-outline.png'}}" mode="aspectFit" />
+        <text class="bar-act-text">想看</text>
+      </view>
+      <button class="bar-act" open-type="share">
+        <image class="bar-icon" src="/assets/icons/share.png" mode="aspectFit" />
+        <text class="bar-act-text">分享</text>
+      </button>
+    </view>
+    <view class="bar-buy" bindtap="buyTicket">
+      <text class="bar-buy-text">立即购票</text>
+    </view>
+  </view>
+</view>
+
+<loading visible="{{pageLoading}}" text="加载中..." />

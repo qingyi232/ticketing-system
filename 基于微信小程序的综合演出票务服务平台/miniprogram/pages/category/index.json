@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "分类",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "activity-card": "/components/activity-card/index",
+    "loading": "/components/loading/index",
+    "empty": "/components/empty/index"
+  }
+}

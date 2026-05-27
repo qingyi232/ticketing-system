@@ -1,0 +1,286 @@
+/* 选座页样式 */
+.container {
+  min-height: 100vh;
+  background-color: #f5f6f8;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 图例 */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 40rpx;
+  padding: 20rpx 0;
+  background-color: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: #666;
+}
+
+.legend-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 4rpx;
+}
+
+.legend-dot.available {
+  background-color: #e6f7ff;
+  border: 1rpx solid #91d5ff;
+}
+
+.legend-dot.selected {
+  background-color: #1677ff;
+  border: 1rpx solid #1677ff;
+}
+
+.legend-dot.locked {
+  background-color: #fff1b8;
+  border: 1rpx solid #fadb14;
+}
+
+.legend-dot.sold {
+  background-color: #f0f0f0;
+  border: 1rpx solid #d9d9d9;
+}
+
+/* 座位区域 */
+.seat-area {
+  padding: 20rpx 0;
+}
+
+.area-block {
+  margin-bottom: 20rpx;
+}
+
+.stage {
+  text-align: center;
+  margin: 0 40rpx 24rpx;
+  padding: 12rpx 0;
+  background: linear-gradient(135deg, #e8e8e8, #f5f5f5);
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #999;
+  letter-spacing: 8rpx;
+}
+
+.area-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #333;
+  padding: 10rpx 30rpx;
+}
+
+.seat-scroll {
+  width: 100%;
+}
+
+.seat-grid {
+  padding: 0 20rpx 0 10rpx;
+  display: inline-block;
+  min-width: 100%;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6rpx;
+}
+
+.row-label {
+  width: 50rpx;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 20rpx;
+  color: #999;
+}
+
+.seat-cells {
+  display: flex;
+  gap: 6rpx;
+}
+
+.seat-cell {
+  width: 52rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6rpx 6rpx 2rpx 2rpx;
+  background-color: #e6f7ff;
+  border: 1rpx solid #91d5ff;
+  position: relative;
+}
+
+.seat-cell .seat-num {
+  font-size: 18rpx;
+  color: #1890ff;
+}
+
+/* 票种颜色 */
+.seat-cell.ticket-color-0 { background-color: #e6f7ff; border-color: #91d5ff; }
+.seat-cell.ticket-color-0 .seat-num { color: #1890ff; }
+.seat-cell.ticket-color-1 { background-color: #fff0f6; border-color: #ffadd2; }
+.seat-cell.ticket-color-1 .seat-num { color: #eb2f96; }
+.seat-cell.ticket-color-2 { background-color: #f6ffed; border-color: #b7eb8f; }
+.seat-cell.ticket-color-2 .seat-num { color: #52c41a; }
+.seat-cell.ticket-color-3 { background-color: #fff7e6; border-color: #ffd591; }
+.seat-cell.ticket-color-3 .seat-num { color: #fa8c16; }
+.seat-cell.ticket-color-4 { background-color: #f0f5ff; border-color: #adc6ff; }
+.seat-cell.ticket-color-4 .seat-num { color: #2f54eb; }
+
+/* 锁定态 — 他人正在支付 */
+.seat-cell.locked {
+  background-color: #fff1b8;
+  border-color: #fadb14;
+}
+
+.seat-cell.locked .seat-num {
+  color: #d48806;
+}
+
+/* 已售态 */
+.seat-cell.sold {
+  background-color: #f0f0f0;
+  border-color: #d9d9d9;
+}
+
+.seat-cell.sold .seat-num {
+  color: #ccc;
+}
+
+/* 选中态 — 最高优先级 */
+.seat-cell.selected {
+  background-color: #1677ff;
+  border-color: #1677ff;
+}
+
+.seat-cell.selected .seat-num {
+  color: #fff;
+}
+
+/* 空状态 */
+.empty-tip {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 已选座位信息 */
+.selected-info {
+  margin: 20rpx 24rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  padding: 24rpx;
+  border: 1rpx solid #eee;
+}
+
+.selected-title {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.selected-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.selected-tag {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 16rpx;
+  background-color: #f0f5ff;
+  border: 1rpx solid #adc6ff;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  color: #1677ff;
+}
+
+.tag-price {
+  color: #f5222d;
+  font-weight: 500;
+}
+
+.tag-close {
+  width: 28rpx;
+  height: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #999;
+  background-color: rgba(0,0,0,0.06);
+  border-radius: 50%;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110rpx;
+  background-color: #fff;
+  border-top: 1rpx solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 100;
+}
+
+.bar-left {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+}
+
+.bar-count {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.bar-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.bar-yen {
+  font-size: 24rpx;
+  color: #f5222d;
+  font-weight: 500;
+}
+
+.bar-num {
+  font-size: 36rpx;
+  color: #f5222d;
+  font-weight: 600;
+}
+
+.bar-btn {
+  padding: 0 48rpx;
+  height: 72rpx;
+  background-color: #1677ff;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 500;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bar-btn.disabled {
+  background-color: #a0c4ff;
+}

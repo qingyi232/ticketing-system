@@ -1,0 +1,473 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+/* ===== 顶部海报区 (大麦风格) ===== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 520rpx;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: -20rpx;
+  left: -20rpx;
+  right: -20rpx;
+  bottom: -20rpx;
+  width: calc(100% + 40rpx);
+  height: calc(100% + 40rpx);
+  filter: blur(30px);
+  opacity: 0.6;
+}
+
+.hero-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15) 0%,
+    rgba(0,0,0,0.45) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  padding: 40rpx 30rpx 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.hero-poster {
+  width: 260rpx;
+  height: 360rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  background: #333;
+  box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.35);
+}
+
+.hero-info {
+  flex: 1;
+  margin-left: 28rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 50rpx;
+  overflow: hidden;
+}
+
+.hero-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.3);
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20rpx;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 20rpx;
+  color: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.18);
+  padding: 4rpx 14rpx;
+  border-radius: 6rpx;
+  margin-right: 10rpx;
+  margin-bottom: 8rpx;
+  backdrop-filter: blur(4px);
+}
+
+.hero-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.hp-yen {
+  font-size: 24rpx;
+  color: #ff6b81;
+  font-weight: 700;
+}
+
+.hp-num {
+  font-size: 44rpx;
+  color: #ff6b81;
+  font-weight: 800;
+  margin-left: 4rpx;
+}
+
+.hp-range {
+  font-size: 28rpx;
+  color: #ff6b81;
+}
+
+.hp-qi {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.7);
+  margin-left: 8rpx;
+}
+
+/* ===== 基本信息 ===== */
+.info-block {
+  background: #fff;
+  margin: 20rpx 0 0;
+  padding: 28rpx 30rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 14rpx 0;
+}
+
+.info-row + .info-row {
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999;
+  width: 80rpx;
+  flex-shrink: 0;
+}
+
+.info-val {
+  font-size: 26rpx;
+  color: #222;
+  flex: 1;
+  line-height: 1.5;
+}
+
+.notice-val {
+  color: #999;
+  font-size: 24rpx;
+}
+
+/* ===== 场次/票档选择 ===== */
+.pick-block {
+  background: #fff;
+  margin-top: 20rpx;
+  padding: 28rpx 0 28rpx 30rpx;
+}
+
+.pick-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #222;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.pick-scroll {
+  white-space: nowrap;
+}
+
+.pick-row {
+  display: inline-flex;
+  padding-right: 30rpx;
+}
+
+.pick-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18rpx 32rpx;
+  border: 2rpx solid #eee;
+  border-radius: 12rpx;
+  margin-right: 16rpx;
+  min-width: 150rpx;
+  background: #fafafa;
+  transition: all 0.2s;
+}
+
+.pick-chip.on {
+  border-color: #1677ff;
+  background: rgba(22,119,255,0.06);
+}
+
+.pick-chip.off {
+  opacity: 0.45;
+}
+
+.chip-date {
+  font-size: 26rpx;
+  color: #222;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+  white-space: nowrap;
+}
+
+.chip-sold {
+  font-size: 20rpx;
+  color: #ff4d4f;
+  margin-top: 4rpx;
+}
+
+/* 票档 */
+.ticket-rows {
+  padding-right: 30rpx;
+}
+
+.ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+  border: 2rpx solid #eee;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+  background: #fafafa;
+  transition: all 0.2s;
+}
+
+.ticket-row.on {
+  border-color: #1677ff;
+  background: rgba(22,119,255,0.06);
+}
+
+.ticket-row.off {
+  opacity: 0.45;
+}
+
+.tr-left {
+  flex: 1;
+  overflow: hidden;
+}
+
+.tr-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #222;
+  display: block;
+}
+
+.tr-desc {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.tr-right {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+}
+
+.tr-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.trp-yen {
+  font-size: 22rpx;
+  color: #ff2869;
+  font-weight: 700;
+}
+
+.trp-num {
+  font-size: 36rpx;
+  color: #ff2869;
+  font-weight: 700;
+}
+
+.tr-sold {
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+/* ===== 详情内容 ===== */
+.detail-block {
+  background: #fff;
+  margin-top: 20rpx;
+  padding: 28rpx 30rpx;
+}
+
+.detail-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #222;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.detail-body {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.8;
+}
+
+.detail-rich {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.8;
+}
+
+.detail-imgs {
+  margin-top: 24rpx;
+}
+
+.detail-img {
+  width: 100%;
+  margin-bottom: 12rpx;
+  border-radius: 8rpx;
+}
+
+/* 购票须知 */
+.notice-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.notice-card {
+  padding: 20rpx 0;
+}
+
+.notice-card + .notice-card {
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.nc-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.nc-text {
+  font-size: 26rpx;
+  color: #888;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  display: block;
+}
+
+/* ===== 相关推荐 (横向滚动小卡片) ===== */
+.rec-scroll {
+  white-space: nowrap;
+  margin: 0 -30rpx;
+  padding-left: 30rpx;
+}
+
+.rec-row {
+  display: inline-flex;
+  padding-right: 30rpx;
+}
+
+.rec-card {
+  display: inline-flex;
+  flex-direction: column;
+  width: 200rpx;
+  margin-right: 20rpx;
+}
+
+.rec-img {
+  width: 200rpx;
+  height: 260rpx;
+  border-radius: 10rpx;
+  background: #e8e8e8;
+  margin-bottom: 12rpx;
+}
+
+.rec-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.rec-price {
+  font-size: 24rpx;
+  color: #ff2869;
+  font-weight: 700;
+}
+
+/* ===== 底部操作栏 (大麦风格) ===== */
+.bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  z-index: 200;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.bar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.bar-act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-right: 32rpx;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1;
+  font-size: inherit;
+}
+
+.bar-act::after {
+  border: none;
+}
+
+.bar-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.bar-act-text {
+  font-size: 20rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.bar-buy {
+  flex: 1;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1677ff 0%, #4d9fff 100%);
+  border-radius: 42rpx;
+  margin-left: 16rpx;
+}
+
+.bar-buy-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2rpx;
+}

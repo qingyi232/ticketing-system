@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "活动列表",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "activity-card": "/components/activity-card/index",
+    "loading": "/components/loading/index",
+    "empty": "/components/empty/index"
+  }
+}

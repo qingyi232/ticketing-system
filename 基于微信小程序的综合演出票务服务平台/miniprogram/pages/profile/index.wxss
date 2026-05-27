@@ -1,0 +1,96 @@
+/* 个人信息页样式 */
+.container {
+  min-height: 100vh;
+  background-color: #f5f6f8;
+}
+
+.form-card {
+  background-color: #ffffff;
+  margin: 20rpx 24rpx;
+  border-radius: 8rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #eee;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #222;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #222;
+  text-align: right;
+}
+
+.form-value {
+  font-size: 28rpx;
+  color: #666;
+  text-align: right;
+  flex: 1;
+}
+
+.picker-text {
+  text-align: right;
+}
+
+/* 头像 */
+.avatar-item {
+  padding: 20rpx 0;
+}
+
+.avatar-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+.form-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+  margin-left: 12rpx;
+}
+
+/* 保存按钮 */
+.save-section {
+  padding: 60rpx 60rpx;
+}
+
+.save-btn {
+  background-color: #1677ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 8rpx;
+  height: 88rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.save-btn::after {
+  border: none;
+}

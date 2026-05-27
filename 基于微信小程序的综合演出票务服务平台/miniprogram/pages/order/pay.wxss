@@ -1,0 +1,536 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f6f8;
+}
+
+/* ===== 商户信息 ===== */
+.merchant-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 30rpx 32rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.merchant-logo {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  background: #1677ff;
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.merchant-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.merchant-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+}
+
+.merchant-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+/* ===== 支付金额 ===== */
+.amount-section {
+  background: #fff;
+  padding: 48rpx 0 40rpx;
+  text-align: center;
+}
+
+.amount-label {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.amount-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.amount-symbol {
+  font-size: 40rpx;
+  color: #222;
+  font-weight: 700;
+  margin-right: 4rpx;
+}
+
+.amount-num {
+  font-size: 80rpx;
+  color: #222;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ===== 订单信息 ===== */
+.order-card {
+  background: #fff;
+  margin: 20rpx 24rpx;
+  border-radius: 12rpx;
+  padding: 4rpx 28rpx;
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.order-row:last-child {
+  border-bottom: none;
+}
+
+.order-label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.order-value {
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* ===== 支付方式 ===== */
+.method-card {
+  background: #fff;
+  margin: 20rpx 24rpx;
+  border-radius: 12rpx;
+  padding: 0 28rpx;
+}
+
+.method-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #222;
+  padding: 28rpx 0 12rpx;
+}
+
+.method-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.method-left {
+  display: flex;
+  align-items: center;
+}
+
+.method-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.wechat-icon {
+  background: #07c160;
+}
+
+.alipay-icon {
+  background: #1677ff;
+}
+
+.method-icon-text {
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.method-texts {
+  display: flex;
+  flex-direction: column;
+}
+
+.method-name {
+  font-size: 28rpx;
+  color: #222;
+  font-weight: 500;
+}
+
+.method-sub {
+  font-size: 22rpx;
+  color: #bbb;
+  margin-top: 4rpx;
+}
+
+.method-radio {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.method-radio.checked {
+  border-color: #1677ff;
+}
+
+.radio-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #1677ff;
+}
+
+/* ===== 倒计时 ===== */
+.countdown-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #bbb;
+  padding: 24rpx 0 8rpx;
+}
+
+/* ===== 支付按钮 ===== */
+.pay-action {
+  padding: 24rpx 48rpx;
+}
+
+.pay-btn {
+  background: #1677ff;
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  height: 96rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.pay-btn::after {
+  border: none;
+}
+
+/* ===== 密码弹窗 ===== */
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 500;
+}
+
+.pwd-dialog {
+  position: fixed;
+  bottom: -100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  z-index: 600;
+  transition: bottom 0.3s ease;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pwd-dialog.show {
+  bottom: 0;
+}
+
+.pwd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.pwd-close {
+  font-size: 44rpx;
+  color: #999;
+  width: 60rpx;
+  text-align: left;
+  line-height: 1;
+}
+
+.pwd-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222;
+}
+
+.pwd-placeholder {
+  width: 60rpx;
+}
+
+.pwd-amount {
+  text-align: center;
+  padding: 36rpx 0 8rpx;
+}
+
+.pwd-symbol {
+  font-size: 36rpx;
+  color: #222;
+  font-weight: 700;
+}
+
+.pwd-num {
+  font-size: 60rpx;
+  color: #222;
+  font-weight: 700;
+}
+
+.pwd-merchant {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 36rpx;
+}
+
+/* 密码圆点 */
+.pwd-dots {
+  display: flex;
+  justify-content: center;
+  margin: 0 60rpx 40rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.pwd-dot {
+  width: 96rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1rpx solid #ddd;
+}
+
+.pwd-dot:last-child {
+  border-right: none;
+}
+
+.pwd-dot.filled::after {
+  content: '';
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #222;
+}
+
+/* 数字键盘 */
+.keyboard {
+  background: #e8eaed;
+}
+
+.kb-row {
+  display: flex;
+}
+
+.kb-key {
+  flex: 1;
+  height: 110rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #222;
+  background: #fff;
+  margin: 1rpx;
+  font-weight: 500;
+}
+
+.kb-key:active {
+  background: #e0e0e0;
+}
+
+.kb-empty {
+  background: #e8eaed;
+}
+
+.kb-empty:active {
+  background: #e8eaed;
+}
+
+.kb-del {
+  font-size: 28rpx;
+  color: #333;
+  background: #e8eaed;
+}
+
+/* ===== 支付处理中 ===== */
+.processing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 240rpx;
+}
+
+.spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid #e8e8e8;
+  border-top-color: #1677ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 40rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.processing-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 12rpx;
+}
+
+.processing-sub {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* ===== 支付结果 ===== */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100rpx;
+}
+
+.result-icon-wrap {
+  margin-bottom: 28rpx;
+}
+
+.result-circle {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-circle.success {
+  background: #07c160;
+}
+
+.result-circle.fail {
+  background: #e03c3c;
+}
+
+.result-check {
+  font-size: 64rpx;
+  color: #fff;
+  font-weight: 700;
+}
+
+.result-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 8rpx;
+}
+
+.result-amount {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 12rpx;
+}
+
+.result-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+/* 交易详情 */
+.result-detail {
+  width: 100%;
+  background: #fff;
+  margin: 0 24rpx 40rpx;
+  border-radius: 12rpx;
+  padding: 4rpx 28rpx;
+}
+
+.rd-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.rd-row:last-child {
+  border-bottom: none;
+}
+
+.rd-label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.rd-value {
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 结果按钮 */
+.result-actions {
+  width: 100%;
+  padding: 0 48rpx;
+}
+
+.btn-primary-action {
+  background: #1677ff;
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  height: 88rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.btn-primary-action::after {
+  border: none;
+}
+
+.btn-secondary-action {
+  background: #fff;
+  color: #666;
+  border: 1rpx solid #ddd;
+  border-radius: 12rpx;
+  height: 88rpx;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.btn-secondary-action::after {
+  border: none;
+}

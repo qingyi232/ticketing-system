@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ticket.mapper.SeatMapper">
+
+    <resultMap id="BaseResultMap" type="Seat">
+        <id column="id" property="id"/>
+        <result column="session_id" property="sessionId"/>
+        <result column="area" property="area"/>
+        <result column="row_num" property="rowNum"/>
+        <result column="col_num" property="seatNum"/>
+        <result column="status" property="status"/>
+        <result column="ticket_type_id" property="ticketTypeId"/>
+        <result column="order_id" property="orderId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="ticket_type_name" property="ticketTypeName"/>
+        <result column="ticket_price" property="ticketPrice"/>
+    </resultMap>
+
+    <!-- 根据场次ID查询座位列表（关联票种信息） -->
+    <select id="selectBySessionId" resultMap="BaseResultMap">
+        SELECT s.*, t.name AS ticket_type_name, t.price AS ticket_price
+        FROM seat s
+        LEFT JOIN ticket_type t ON s.ticket_type_id = t.id
+        WHERE s.session_id = #{sessionId}
+        ORDER BY s.area, s.row_num + 0, s.col_num + 0
+    </select>
+
+    <!-- 分页查询座位列表 -->
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT s.*, t.name AS ticket_type_name, t.price AS ticket_price
+        FROM seat s
+        LEFT JOIN ticket_type t ON s.ticket_type_id = t.id
+        <where>
+            <if test="sessionId != null">
+                AND s.session_id = #{sessionId}
+            </if>
+        </where>
+        ORDER BY s.id DESC
+    </select>
+
+    <!-- 根据ID查询座位 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT s.*, t.name AS ticket_type_name, t.price AS ticket_price
+        FROM seat s
+        LEFT JOIN ticket_type t ON s.ticket_type_id = t.id
+        WHERE s.id = #{id}
+    </select>
+
+    <!-- 根据多个ID查询座位 -->
+    <select id="selectByIds" resultMap="BaseResultMap">
+        SELECT s.*, t.name AS ticket_type_name, t.price AS ticket_price
+        FROM seat s
+        LEFT JOIN ticket_type t ON s.ticket_type_id = t.id
+        WHERE s.id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <!-- 新增座位 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO seat (session_id, area, row_num, col_num, status, ticket_type_id, order_id, create_time, update_time)
+        VALUES (#{sessionId}, #{area}, #{rowNum}, #{seatNum}, #{status}, #{ticketTypeId}, #{orderId}, NOW(), NOW())
+    </insert>
+
+    <!-- 批量新增座位 -->
+    <insert id="batchInsert">
+        INSERT INTO seat (session_id, area, row_num, col_num, status, ticket_type_id, create_time, update_time) VALUES
+        <foreach collection="list" item="s" separator=",">
+            (#{s.sessionId}, #{s.area}, #{s.rowNum}, #{s.seatNum}, 0, #{s.ticketTypeId}, NOW(), NOW())
+        </foreach>
+    </insert>
+
+    <!-- 更新座位 -->
+    <update id="updateById">
+        UPDATE seat
+        <set>
+            <if test="area != null">area = #{area},</if>
+            <if test="rowNum != null">row_num = #{rowNum},</if>
+            <if test="seatNum != null">col_num = #{seatNum},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="ticketTypeId != null">ticket_type_id = #{ticketTypeId},</if>
+            <if test="orderId != null">order_id = #{orderId},</if>
+            update_time = NOW(),
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除座位 -->
+    <delete id="deleteById">
+        DELETE FROM seat WHERE id = #{id}
+    </delete>
+
+    <!-- 根据场次ID删除所有座位 -->
+    <delete id="deleteBySessionId">
+        DELETE FROM seat WHERE session_id = #{sessionId}
+    </delete>
+
+    <!-- 更新座位状态 -->
+    <update id="updateStatus">
+        UPDATE seat SET status = #{status}, update_time = NOW() WHERE id = #{id}
+    </update>
+
+    <!-- 批量更新座位状态和订单ID（选座下单用） -->
+    <update id="updateStatusByIds">
+        UPDATE seat SET status = #{status}, order_id = #{orderId}, update_time = NOW()
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        AND status = #{expectedStatus}
+    </update>
+
+    <!-- 根据订单ID释放座位（退款/取消用） -->
+    <update id="releaseByOrderId">
+        UPDATE seat SET status = 0, order_id = NULL, update_time = NOW()
+        WHERE order_id = #{orderId}
+    </update>
+
+    <!-- 根据订单ID将锁定座位确认为已售（支付成功后调用） -->
+    <update id="confirmByOrderId">
+        UPDATE seat SET status = 2, update_time = NOW()
+        WHERE order_id = #{orderId} AND status = 1
+    </update>
+
+    <!-- 根据场次和区域删除座位 -->
+    <delete id="deleteBySessionAndArea">
+        DELETE FROM seat WHERE session_id = #{sessionId} AND area = #{area}
+    </delete>
+
+</mapper>

@@ -1,0 +1,91 @@
+<view class="page">
+  <!-- 顶部背景图区域 -->
+  <view class="hero">
+    <image class="hero-bg" src="/assets/images/login-bg.jpg" mode="aspectFill" />
+    <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="nav-back" bindtap="goBack">
+        <text class="nav-arrow">‹</text>
+      </view>
+    </view>
+    <view class="hero-mask"></view>
+    <view class="hero-content">
+      <text class="hero-title">综合演出票务服务平台</text>
+      <text class="hero-desc">一站式演出票务管理，让每一场精彩触手可及</text>
+      <view class="hero-stats">
+        <view class="stat">
+          <text class="stat-num">1200+</text>
+          <text class="stat-label">演出活动</text>
+        </view>
+        <view class="stat-line"></view>
+        <view class="stat">
+          <text class="stat-num">50万+</text>
+          <text class="stat-label">服务用户</text>
+        </view>
+        <view class="stat-line"></view>
+        <view class="stat">
+          <text class="stat-num">98%</text>
+          <text class="stat-label">好评率</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-area">
+    <view class="form-header">
+      <text class="form-title">欢迎登录</text>
+      <text class="form-subtitle">请输入您的账号信息</text>
+    </view>
+
+    <view class="form-body">
+      <view class="input-group">
+        <image class="input-icon" src="/assets/icons/mine.png" mode="aspectFit" />
+        <input
+          class="input-field"
+          type="text"
+          maxlength="20"
+          placeholder="请输入用户名"
+          placeholder-class="input-ph"
+          value="{{username}}"
+          bindinput="onUsernameInput"
+        />
+      </view>
+
+      <view class="input-group">
+        <image class="input-icon" src="/assets/icons/lock.png" mode="aspectFit" />
+        <input
+          class="input-field"
+          type="text"
+          password="{{true}}"
+          maxlength="20"
+          placeholder="请输入密码"
+          placeholder-class="input-ph"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+
+      <button class="login-btn" bindtap="doLogin" disabled="{{!canLogin}}">登 录</button>
+
+      <view class="login-divider">
+        <view class="divider-line"></view>
+        <text class="divider-text">或</text>
+        <view class="divider-line"></view>
+      </view>
+
+      <button class="wx-btn" bindtap="doWxLogin" loading="{{wxLoginLoading}}" disabled="{{wxLoginLoading}}">微信一键登录</button>
+    </view>
+
+    <view class="form-bottom">
+      <text class="bottom-text">还没有账号？</text>
+      <text class="bottom-link" bindtap="goRegister">立即注册</text>
+    </view>
+
+    <view class="agreement">
+      <text class="agr-text">登录即表示同意</text>
+      <text class="agr-link">《用户服务协议》</text>
+      <text class="agr-text">和</text>
+      <text class="agr-link">《隐私政策》</text>
+    </view>
+  </view>
+</view>

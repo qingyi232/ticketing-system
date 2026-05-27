@@ -1,0 +1,124 @@
+/* 收货地址列表样式 */
+.container {
+  min-height: 100vh;
+  background-color: #f5f6f8;
+  padding-bottom: 140rpx;
+}
+
+.address-list {
+  padding: 20rpx 24rpx;
+}
+
+.address-card {
+  background-color: #ffffff;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #eee;
+  overflow: hidden;
+}
+
+.address-main {
+  padding: 24rpx;
+}
+
+.address-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.address-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #222;
+  margin-right: 20rpx;
+}
+
+.address-phone {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.default-tag {
+  font-size: 20rpx;
+  color: #1677ff;
+  background-color: rgba(22, 119, 255, 0.08);
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  margin-left: 16rpx;
+}
+
+.address-detail {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.address-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #666;
+  padding: 8rpx 16rpx;
+}
+
+.action-icon {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+  color: #ccc;
+}
+
+.action-icon.active {
+  color: #1677ff;
+}
+
+.active-text {
+  color: #1677ff;
+}
+
+.action-right {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-item.delete {
+  color: #e03c3c;
+}
+
+/* 添加按钮 */
+.add-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 60rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background-color: #ffffff;
+  border-top: 1rpx solid #eee;
+}
+
+.add-btn {
+  background-color: #1677ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 8rpx;
+  height: 88rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.add-btn::after {
+  border: none;
+}

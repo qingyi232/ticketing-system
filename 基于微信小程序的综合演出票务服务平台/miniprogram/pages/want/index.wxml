@@ -1,0 +1,54 @@
+<!--
+  想看页面（tabBar页）
+  仿大麦想看页面，顶部演出/电影切换，列表展示想看的活动
+-->
+<view class="container">
+  <!-- 顶部分类Tab -->
+  <view class="top-tabs">
+    <view class="tab-item {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">
+      <text>演出</text>
+      <view class="tab-underline" wx:if="{{currentTab === 0}}"></view>
+    </view>
+    <view class="tab-item {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">
+      <text>电影</text>
+      <view class="tab-underline" wx:if="{{currentTab === 1}}"></view>
+    </view>
+  </view>
+
+  <!-- 想看列表 -->
+  <scroll-view class="want-scroll" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+    <!-- 有数据 -->
+    <view class="want-list" wx:if="{{wantList.length > 0}}">
+      <view class="want-card" wx:for="{{wantList}}" wx:key="id" bindtap="goDetail" data-id="{{item.activityId || item.id}}">
+        <image class="want-cover" src="{{item.coverImage}}" mode="aspectFill" />
+        <view class="want-info">
+          <text class="want-title ellipsis-2">{{item.name}}</text>
+          <text class="want-time">{{item.showTime}}</text>
+          <text class="want-venue ellipsis">{{item.address}}</text>
+          <view class="want-bottom">
+            <view class="want-price" wx:if="{{item.minPrice}}">
+              <text class="price-symbol">¥</text>
+              <text class="price-num">{{item.minPrice}}</text>
+              <text class="price-unit"> 起</text>
+            </view>
+            <view class="want-price" wx:else>
+              <text class="price-free">免费</text>
+            </view>
+          </view>
+        </view>
+        <view class="want-heart" catchtap="removeWant" data-id="{{item.activityId || item.id}}" data-index="{{index}}">
+          <image class="heart-icon" src="/assets/icons/heart-filled.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && wantList.length === 0}}">
+      <image class="empty-img" src="/assets/images/empty.png" mode="aspectFit" />
+      <text class="empty-title">暂无想看的{{currentTab === 0 ? '演出' : '电影'}}</text>
+      <text class="empty-desc">快去标记更多想看吧 ~</text>
+    </view>
+
+    <loading visible="{{loading && wantList.length === 0}}" />
+  </scroll-view>
+</view>

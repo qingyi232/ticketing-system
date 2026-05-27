@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "演出票务平台",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "activity-card": "/components/activity-card/index",
+    "loading": "/components/loading/index",
+    "empty": "/components/empty/index"
+  }
+}

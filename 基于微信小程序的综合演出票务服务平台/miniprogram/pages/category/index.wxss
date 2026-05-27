@@ -1,0 +1,62 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f6f8;
+}
+
+.cat-tabs {
+  background-color: #ffffff;
+  white-space: nowrap;
+  border-bottom: 1rpx solid #eee;
+  flex-shrink: 0;
+}
+
+.tabs-wrap {
+  display: inline-flex;
+  padding: 0 16rpx;
+}
+
+.tab {
+  display: inline-block;
+  padding: 22rpx 24rpx;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+  line-height: 1;
+}
+
+.tab.active {
+  color: #1677ff;
+  font-weight: 600;
+  border-bottom: 4rpx solid #1677ff;
+}
+
+.act-list {
+  flex: 1;
+  overflow: hidden;
+}
+
+.list-inner {
+  padding: 16rpx 24rpx;
+}
+
+.list-end {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0;
+}
+
+.end-line {
+  flex: 1;
+  height: 1rpx;
+  background-color: #eee;
+}
+
+.end-txt {
+  font-size: 24rpx;
+  color: #ccc;
+  padding: 0 20rpx;
+}

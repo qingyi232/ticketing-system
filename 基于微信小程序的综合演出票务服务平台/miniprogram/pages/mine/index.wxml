@@ -1,0 +1,88 @@
+<view class="page">
+  <view class="user-section">
+    <view class="user-row" wx:if="{{isLogin}}" bindtap="goProfile">
+      <image class="avatar" src="{{userInfo.avatar || '/assets/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="user-detail">
+        <text class="uname">{{userInfo.nickname || userInfo.username || '用户'}}</text>
+        <text class="uphone">{{userInfo.phone || ''}}</text>
+      </view>
+      <text class="arrow-r">></text>
+    </view>
+    <view class="user-row" wx:else bindtap="goLogin">
+      <image class="avatar" src="/assets/images/default-avatar.png" mode="aspectFill" />
+      <view class="user-detail">
+        <text class="uname">点击登录</text>
+        <text class="uphone">登录后享受更多服务</text>
+      </view>
+      <text class="arrow-r">></text>
+    </view>
+  </view>
+
+  <view class="order-nav">
+    <view class="order-nav-hd">
+      <text class="on-title">我的订单</text>
+      <text class="on-all" bindtap="goPage" data-url="/pages/order/list">全部订单 ></text>
+    </view>
+    <view class="order-nav-bd">
+      <view class="on-item" bindtap="goOrderList" data-status="0">
+        <view class="on-icon-wrap">
+          <image class="on-icon" src="/assets/icons/order-unpaid.png" mode="aspectFit" />
+          <text class="on-badge" wx:if="{{orderCount.unpaid > 0}}">{{orderCount.unpaid}}</text>
+        </view>
+        <text class="on-label">待支付</text>
+      </view>
+      <view class="on-item" bindtap="goOrderList" data-status="1">
+        <view class="on-icon-wrap">
+          <image class="on-icon" src="/assets/icons/order-paid.png" mode="aspectFit" />
+          <text class="on-badge" wx:if="{{orderCount.paid > 0}}">{{orderCount.paid}}</text>
+        </view>
+        <text class="on-label">已支付</text>
+      </view>
+      <view class="on-item" bindtap="goOrderList" data-status="2">
+        <view class="on-icon-wrap">
+          <image class="on-icon" src="/assets/icons/order-used.png" mode="aspectFit" />
+          <text class="on-badge" wx:if="{{orderCount.used > 0}}">{{orderCount.used}}</text>
+        </view>
+        <text class="on-label">已核销</text>
+      </view>
+      <view class="on-item" bindtap="goOrderList" data-status="3">
+        <view class="on-icon-wrap">
+          <image class="on-icon" src="/assets/icons/order-refund.png" mode="aspectFit" />
+          <text class="on-badge" wx:if="{{orderCount.refunded > 0}}">{{orderCount.refunded}}</text>
+        </view>
+        <text class="on-label">已退款</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="func-grid">
+    <view class="fg-item" bindtap="goWant">
+      <text class="fg-label">我的想看</text>
+      <text class="arrow-r">></text>
+    </view>
+    <view class="fg-item" bindtap="goWallet">
+      <text class="fg-label">我的票夹</text>
+      <text class="arrow-r">></text>
+    </view>
+    <view class="fg-item" bindtap="goPage" data-url="/pages/review/list">
+      <text class="fg-label">我的评价</text>
+      <text class="arrow-r">></text>
+    </view>
+    <view class="fg-item" bindtap="goPage" data-url="/pages/address/list">
+      <text class="fg-label">收货地址</text>
+      <text class="arrow-r">></text>
+    </view>
+    <view class="fg-item" bindtap="goPage" data-url="/pages/feedback/index">
+      <text class="fg-label">意见反馈</text>
+      <text class="arrow-r">></text>
+    </view>
+    <view class="fg-item" bindtap="showAbout">
+      <text class="fg-label">关于我们</text>
+      <text class="arrow-r">></text>
+    </view>
+    <view class="fg-item" wx:if="{{isLogin}}" bindtap="logout">
+      <text class="fg-label" style="color:#e03c3c">退出登录</text>
+      <text class="arrow-r">></text>
+    </view>
+  </view>
+</view>

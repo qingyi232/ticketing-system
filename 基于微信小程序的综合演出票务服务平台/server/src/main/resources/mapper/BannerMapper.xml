@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ticket.mapper.BannerMapper">
+
+    <!-- 通用结果映射 -->
+    <resultMap id="BaseResultMap" type="Banner">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="image" property="image"/>
+        <result column="link_type" property="linkType"/>
+        <result column="link_id" property="linkId"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 分页查询轮播图列表 -->
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT * FROM banner ORDER BY sort_order ASC
+    </select>
+
+    <!-- 查询所有启用的轮播图 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM banner WHERE status = 1 ORDER BY sort_order ASC
+    </select>
+
+    <!-- 根据ID查询轮播图 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM banner WHERE id = #{id}
+    </select>
+
+    <!-- 新增轮播图 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO banner (title, image, link_type, link_id, sort_order, status, create_time, update_time)
+        VALUES (#{title}, #{image}, #{linkType}, #{linkId}, #{sortOrder}, #{status}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新轮播图 -->
+    <update id="updateById">
+        UPDATE banner
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="linkType != null">link_type = #{linkType},</if>
+            <if test="linkId != null">link_id = #{linkId},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW(),
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除轮播图 -->
+    <delete id="deleteById">
+        DELETE FROM banner WHERE id = #{id}
+    </delete>
+
+</mapper>

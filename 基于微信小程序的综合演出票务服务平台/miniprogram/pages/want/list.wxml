@@ -1,0 +1,26 @@
+<!--
+  我的想看列表页面
+  展示收藏的活动列表，支持取消想看
+-->
+<view class="container">
+  <view class="list-content">
+    <view class="want-item" wx:for="{{wantList}}" wx:key="id">
+      <activity-card activity="{{item}}" />
+      <view class="remove-btn" catchtap="removeWant" data-id="{{item.id}}" data-index="{{index}}">
+        <text>取消想看</text>
+      </view>
+    </view>
+  </view>
+
+  <loading visible="{{loading && wantList.length === 0}}" />
+  <empty
+    wx:if="{{!loading && wantList.length === 0}}"
+    text="暂无想看的活动"
+    showBtn="{{true}}"
+    btnText="去逛逛"
+    bind:btnclick="goHome"
+  />
+  <view class="load-more" wx:if="{{wantList.length > 0 && !hasMore}}">
+    <text>— 已经到底了 —</text>
+  </view>
+</view>

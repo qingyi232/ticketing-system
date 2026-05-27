@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ticket.mapper.UserWantMapper">
+
+    <!-- 通用结果映射 -->
+    <resultMap id="BaseResultMap" type="UserWant">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="activity_id" property="activityId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="activity_name" property="activityName"/>
+        <result column="activity_cover_image" property="activityCoverImage"/>
+        <result column="activity_start_time" property="activityStartTime"/>
+        <result column="activity_min_price" property="activityMinPrice"/>
+        <result column="activity_city" property="activityCity"/>
+        <result column="activity_address" property="activityAddress"/>
+        <result column="activity_venue_name" property="activityVenueName"/>
+    </resultMap>
+
+    <!-- 查询用户的想看列表（关联活动信息） -->
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT w.*, a.name AS activity_name, a.cover_image AS activity_cover_image,
+               a.start_time AS activity_start_time, a.min_price AS activity_min_price,
+               a.city AS activity_city, a.address AS activity_address, v.name AS activity_venue_name
+        FROM user_want w
+        LEFT JOIN activity a ON w.activity_id = a.id
+        LEFT JOIN venue v ON a.venue_id = v.id
+        WHERE w.user_id = #{userId}
+        ORDER BY w.id DESC
+    </select>
+
+    <!-- 分页查询想看列表 -->
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT w.*, a.name AS activity_name, a.cover_image AS activity_cover_image,
+               a.start_time AS activity_start_time, a.min_price AS activity_min_price,
+               a.city AS activity_city, a.address AS activity_address, v.name AS activity_venue_name
+        FROM user_want w
+        LEFT JOIN activity a ON w.activity_id = a.id
+        LEFT JOIN venue v ON a.venue_id = v.id
+        <where>
+            <if test="userId != null">
+                AND w.user_id = #{userId}
+            </if>
+            <if test="activityId != null">
+                AND w.activity_id = #{activityId}
+            </if>
+        </where>
+        ORDER BY w.id DESC
+    </select>
+
+    <!-- 查询用户是否已想看某活动 -->
+    <select id="selectByUserAndActivity" resultMap="BaseResultMap">
+        SELECT * FROM user_want WHERE user_id = #{userId} AND activity_id = #{activityId}
+    </select>
+
+    <!-- 新增想看记录 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_want (user_id, activity_id, create_time)
+        VALUES (#{userId}, #{activityId}, NOW())
+    </insert>
+
+    <!-- 删除想看记录 -->
+    <delete id="deleteById">
+        DELETE FROM user_want WHERE id = #{id}
+    </delete>
+
+    <!-- 根据用户ID和活动ID删除 -->
+    <delete id="deleteByUserAndActivity">
+        DELETE FROM user_want WHERE user_id = #{userId} AND activity_id = #{activityId}
+    </delete>
+
+    <!-- 统计活动的想看人数 -->
+    <select id="selectCountByActivityId" resultType="int">
+        SELECT COUNT(*) FROM user_want WHERE activity_id = #{activityId}
+    </select>
+
+</mapper>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ticket.mapper.TicketTypeMapper">
+
+    <!-- 通用结果映射 -->
+    <resultMap id="BaseResultMap" type="TicketType">
+        <id column="id" property="id"/>
+        <result column="activity_id" property="activityId"/>
+        <result column="session_id" property="sessionId"/>
+        <result column="name" property="name"/>
+        <result column="price" property="price"/>
+        <result column="total_count" property="totalCount"/>
+        <result column="remain_count" property="remainCount"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 根据场次ID查询票种列表 -->
+    <select id="selectBySessionId" resultMap="BaseResultMap">
+        SELECT * FROM ticket_type WHERE session_id = #{sessionId} ORDER BY price ASC
+    </select>
+
+    <!-- 分页查询票种列表 -->
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT * FROM ticket_type
+        <where>
+            <if test="sessionId != null">
+                AND session_id = #{sessionId}
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <!-- 根据ID查询票种 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM ticket_type WHERE id = #{id}
+    </select>
+
+    <!-- 新增票种 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO ticket_type (activity_id, session_id, name, price, total_count, remain_count, status, create_time, update_time)
+        VALUES (#{activityId}, #{sessionId}, #{name}, #{price}, #{totalCount}, #{remainCount}, #{status}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新票种 -->
+    <update id="updateById">
+        UPDATE ticket_type
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="totalCount != null">total_count = #{totalCount},</if>
+            <if test="remainCount != null">remain_count = #{remainCount},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW(),
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除票种 -->
+    <delete id="deleteById">
+        DELETE FROM ticket_type WHERE id = #{id}
+    </delete>
+
+    <!-- 根据场次ID删除所有票种 -->
+    <delete id="deleteBySessionId">
+        DELETE FROM ticket_type WHERE session_id = #{sessionId}
+    </delete>
+
+    <!-- 扣减库存 -->
+    <update id="decreaseStock">
+        UPDATE ticket_type SET remain_count = remain_count - #{quantity}, update_time = NOW()
+        WHERE id = #{id} AND remain_count >= #{quantity}
+    </update>
+
+    <!-- 增加库存（退票） -->
+    <update id="increaseStock">
+        UPDATE ticket_type SET remain_count = remain_count + #{quantity}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>

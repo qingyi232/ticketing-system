@@ -1,0 +1,10 @@
+<!--
+  加载组件
+  用于页面加载中状态展示
+-->
+<view class="loading-container" wx:if="{{visible}}">
+  <view class="loading-spinner">
+    <view class="spinner-dot" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+  </view>
+  <text class="loading-text">{{text || '加载中...'}}</text>
+</view>

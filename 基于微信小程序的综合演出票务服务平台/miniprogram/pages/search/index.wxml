@@ -1,0 +1,81 @@
+<view class="page">
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <view class="search-icon-dot"></view>
+      <input
+        class="search-input"
+        placeholder="搜索演出、演唱会、展览"
+        placeholder-class="placeholder"
+        value="{{keyword}}"
+        bindinput="onInput"
+        bindconfirm="doSearch"
+        confirm-type="search"
+        focus="{{autoFocus}}"
+      />
+      <text class="clear-btn" wx:if="{{keyword}}" bindtap="clearInput">x</text>
+    </view>
+    <view class="search-action" bindtap="doSearch">搜索</view>
+  </view>
+
+  <view class="search-suggest" wx:if="{{!showResult}}">
+    <view class="suggest-section">
+      <view class="suggest-hd">
+        <text class="suggest-title">热门搜索</text>
+      </view>
+      <view class="tag-list">
+        <view
+          class="tag-item"
+          wx:for="{{hotSearchList}}"
+          wx:key="index"
+          bindtap="onTagTap"
+          data-keyword="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <view class="suggest-section" wx:if="{{historyList.length > 0}}">
+      <view class="suggest-hd">
+        <text class="suggest-title">搜索历史</text>
+        <text class="suggest-clear" bindtap="clearHistory">清空</text>
+      </view>
+      <view class="tag-list">
+        <view
+          class="tag-item tag-history"
+          wx:for="{{historyList}}"
+          wx:key="index"
+          bindtap="onTagTap"
+          data-keyword="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view
+    class="search-result"
+    wx:if="{{showResult}}"
+    scroll-y
+    bindscrolltolower="loadMore"
+  >
+    <view class="result-header" wx:if="{{resultList.length > 0}}">
+      <text>找到 {{total}} 个相关结果</text>
+    </view>
+    <view class="result-list">
+      <activity-card
+        wx:for="{{resultList}}"
+        wx:key="id"
+        activity="{{item}}"
+      />
+    </view>
+
+    <loading visible="{{loading}}" />
+    <empty wx:if="{{!loading && resultList.length === 0}}" text="未找到相关演出" />
+    <view class="list-end" wx:if="{{resultList.length > 0 && !hasMore}}">
+      <view class="end-line"></view>
+      <text class="end-txt">没有更多了</text>
+      <view class="end-line"></view>
+    </view>
+    <view class="list-end" wx:if="{{loadingMore}}">
+      <text class="end-txt">加载中...</text>
+    </view>
+  </scroll-view>
+</view>

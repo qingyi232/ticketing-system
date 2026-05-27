@@ -1,0 +1,88 @@
+<!--
+  选座页面
+  可视化座位图，点击选座，最多选6个
+-->
+<view class="container">
+  <!-- 图例 -->
+  <view class="legend">
+    <view class="legend-item">
+      <view class="legend-dot selected"></view>
+      <text>已选</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot locked"></view>
+      <text>锁定中</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot sold"></view>
+      <text>已售</text>
+    </view>
+    <view class="legend-item" wx:for="{{ticketTypeLegend}}" wx:key="id">
+      <view class="legend-dot" style="background:{{item.color}};border-color:{{item.borderColor}}"></view>
+      <text>{{item.name}} ¥{{item.price}}</text>
+    </view>
+  </view>
+
+  <!-- 座位图区域 -->
+  <view class="seat-area" wx:if="{{seatMap.length > 0}}">
+    <view class="area-block" wx:for="{{seatMap}}" wx:key="area">
+      <!-- 舞台 -->
+      <view class="stage" wx:if="{{index === 0}}">舞台</view>
+
+      <view class="area-name">{{item.area}}</view>
+
+      <scroll-view class="seat-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="seat-grid">
+          <view class="seat-row" wx:for="{{item.rows}}" wx:for-item="row" wx:key="rowNum">
+            <text class="row-label">{{row.rowNum}}</text>
+            <view class="seat-cells">
+              <view
+                wx:for="{{row.seats}}"
+                wx:for-item="seat"
+                wx:key="id"
+                class="seat-cell {{seat.status === 1 ? 'locked' : ''}} {{seat.status === 2 ? 'sold' : ''}} {{seat._selected ? 'selected' : ''}} ticket-color-{{seat.ticketColorIdx || 0}}"
+                bindtap="toggleSeat"
+                data-seat-id="{{seat.id}}"
+                data-area-idx="{{index}}"
+              >
+                <text class="seat-num">{{seat.seatNum}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{!loading && seatMap.length === 0}}">
+    <text>暂无座位信息</text>
+  </view>
+
+  <!-- 已选座位信息 -->
+  <view class="selected-info" wx:if="{{selectedSeats.length > 0}}">
+    <view class="selected-title">已选座位（{{selectedSeats.length}}/6）</view>
+    <view class="selected-list">
+      <view class="selected-tag" wx:for="{{selectedSeats}}" wx:key="id">
+        <text>{{item.area}} {{item.rowNum}}排{{item.seatNum}}座</text>
+        <text class="tag-price">¥{{item.ticketPrice || orderData.ticketPrice || '0'}}</text>
+        <view class="tag-close" catchtap="removeSeat" data-seat-id="{{item.id}}">x</view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height: 140rpx;"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bar-left">
+      <text class="bar-count">已选 {{selectedSeats.length}} 座</text>
+      <view class="bar-price">
+        <text class="bar-yen">¥</text>
+        <text class="bar-num">{{totalPrice}}</text>
+      </view>
+    </view>
+    <view class="bar-btn {{selectedSeats.length === 0 ? 'disabled' : ''}}" bindtap="confirmSeat">
+      确认选座
+    </view>
+  </view>
+</view>

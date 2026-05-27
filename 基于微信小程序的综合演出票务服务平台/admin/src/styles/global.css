@@ -1,0 +1,202 @@
+/* ========== 全局样式 - 综合演出票务管理平台 ========== */
+
+/* 重置默认样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #333;
+  background-color: #f0f2f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 主题色变量 */
+:root {
+  --primary-color: #1677ff;
+  --primary-light: #e6f4ff;
+  --primary-dark: #0958d9;
+  --success-color: #52c41a;
+  --success-light: #f6ffed;
+  --warning-color: #faad14;
+  --danger-color: #ff4d4f;
+  --info-color: #1677ff;
+  --text-primary: #333333;
+  --text-regular: #666666;
+  --text-secondary: #999999;
+  --border-color: #e8e8e8;
+  --bg-color: #f0f2f5;
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Element Plus 主题色覆盖 */
+:root {
+  --el-color-primary: #1677ff;
+  --el-color-primary-light-3: #4096ff;
+  --el-color-primary-light-5: #69b1ff;
+  --el-color-primary-light-7: #91caff;
+  --el-color-primary-light-8: #bae0ff;
+  --el-color-primary-light-9: #e6f4ff;
+  --el-color-primary-dark-2: #0958d9;
+  --el-color-success: #52c41a;
+  --el-color-success-light-3: #73d13d;
+  --el-color-success-light-5: #95de64;
+  --el-color-success-light-7: #b7eb8f;
+  --el-color-success-light-8: #d9f7be;
+  --el-color-success-light-9: #f6ffed;
+  --el-color-warning: #faad14;
+  --el-color-danger: #ff4d4f;
+  --el-border-radius-base: 6px;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 链接样式 */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+/* 通用卡片样式 */
+.page-container {
+  padding: 20px;
+  height: 100%;
+}
+
+.search-bar {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 16px;
+}
+
+.table-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.table-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 分页样式 */
+.pagination-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* 对话框样式优化 */
+.el-dialog {
+  border-radius: 8px !important;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 16px !important;
+}
+
+.el-dialog__footer {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 16px !important;
+}
+
+/* 表格样式优化 */
+.el-table {
+  border-radius: 8px;
+}
+
+.el-table th.el-table__cell {
+  background-color: #fafafa !important;
+  color: #333;
+  font-weight: 600;
+}
+
+/* 按钮间距 */
+.el-button + .el-button {
+  margin-left: 8px;
+}
+
+/* 表单标签 */
+.el-form-item__label {
+  font-weight: 500;
+}
+
+/* 标签样式 */
+.el-tag {
+  border-radius: 4px;
+}
+
+/* 上传组件样式 */
+.avatar-uploader .el-upload {
+  border: 1px dashed #d9d9d9;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.avatar-uploader .el-upload:hover {
+  border-color: var(--primary-color);
+}
+
+.avatar-uploader-icon {
+  font-size: 28px;
+  color: #8c939d;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-preview {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}

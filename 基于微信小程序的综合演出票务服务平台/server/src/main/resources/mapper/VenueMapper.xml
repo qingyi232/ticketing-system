@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ticket.mapper.VenueMapper">
+
+    <!-- 通用结果映射 -->
+    <resultMap id="BaseResultMap" type="Venue">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="address" property="address"/>
+        <result column="image" property="image"/>
+        <result column="phone" property="phone"/>
+        <result column="capacity" property="capacity"/>
+        <result column="description" property="description"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 分页查询场馆列表 -->
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT * FROM venue
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <!-- 查询所有启用的场馆 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM venue WHERE status = 1 ORDER BY id ASC
+    </select>
+
+    <!-- 根据ID查询场馆 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM venue WHERE id = #{id}
+    </select>
+
+    <!-- 新增场馆 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO venue (name, address, image, phone, capacity, description, status, create_time, update_time)
+        VALUES (#{name}, #{address}, #{image}, #{phone}, #{capacity}, #{description}, #{status}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新场馆 -->
+    <update id="updateById">
+        UPDATE venue
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="capacity != null">capacity = #{capacity},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW(),
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除场馆 -->
+    <delete id="deleteById">
+        DELETE FROM venue WHERE id = #{id}
+    </delete>
+
+</mapper>

@@ -1,0 +1,16 @@
+/* 活动列表页样式 */
+.container {
+  min-height: 100vh;
+  background-color: #f5f6f8;
+}
+
+.list-content {
+  padding: 20rpx 24rpx;
+}
+
+.load-more {
+  text-align: center;
+  padding: 30rpx 0;
+  color: #999;
+  font-size: 24rpx;
+}
